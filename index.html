@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordUp — English Vocabulary Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">W</span> WordUp</a>
+    <div class="top-actions">
+      <select id="languageSelect" aria-label="Interface language">
+        <option value="kk">Қазақша</option>
+        <option value="ru">Русский</option>
+      </select>
+      <span class="streak" id="streak">🔥 0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="todayLabel">DAILY PRACTICE</p>
+        <h1 id="welcomeTitle">Ағылшын сөздерін ойын арқылы үйрен!</h1>
+        <p class="muted" id="welcomeText">Күн сайын аз-аздан жатта. Нәтижеңді бақыла.</p>
+      </div>
+      <div class="level-pill" id="wordCount">0 сөз</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>📚</span><strong id="totalWords">0</strong><small id="statWords">Барлық сөз</small></article>
+      <article class="stat-card"><span>⭐</span><strong id="knownWords">0</strong><small id="statKnown">Білген сөздер</small></article>
+      <article class="stat-card"><span>🎯</span><strong id="todayScore">0</strong><small id="statScore">Бүгінгі ұпай</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Game sections">
+      <button class="tab active" data-tab="study" id="tabStudy">Оқу</button>
+      <button class="tab" data-tab="quiz" id="tabQuiz">Quiz</button>
+      <button class="tab" data-tab="listen" id="tabListen">Тыңдау</button>
+      <button class="tab" data-tab="manage" id="tabManage">Сөз қосу</button>
+    </nav>
+
+    <section class="panel active" id="studyPanel">
+      <div class="section-heading"><div><p class="eyebrow" id="studyEyebrow">FLASHCARDS</p><h2 id="studyTitle">Сөздерді қайталау</h2></div><span class="counter" id="studyCounter">1 / 1</span></div>
+      <article class="flashcard" id="flashcard">
+        <div class="word-top"><span class="tag">ENGLISH</span><span class="tag soft" id="categoryTag">General</span></div>
+        <h2 id="cardWord">Welcome</h2>
+        <p class="pronunciation" id="cardPronunciation">/ˈwelkəm/</p>
+        <button class="sound-button" id="speakCard">🔊 <span id="hearLabel">Айтылуын тыңдау</span></button>
+        <div class="answer" id="cardAnswer" hidden>
+          <div><small>ҚАЗАҚША</small><strong id="cardKk">Қош келдіңіз</strong></div>
+          <div><small>ПО-РУССКИ</small><strong id="cardRu">Добро пожаловать</strong></div>
+          <p class="example" id="cardExample"></p>
+        </div>
+      </article>
+      <div class="study-actions">
+        <button class="btn secondary" id="dontKnow">Қайталау керек</button>
+        <button class="btn primary" id="revealCard">Жауабын көрсету</button>
+        <button class="btn success" id="knowCard" hidden>Білемін ✓</button>
+      </div>
+      <p class="hint" id="studyHint">Алдымен сөзді оқы, айтылуын тыңда, содан кейін жауабын аш.</p>
+    </section>
+
+    <section class="panel" id="quizPanel">
+      <div class="section-heading"><div><p class="eyebrow">QUICK TEST</p><h2 id="quizTitle">Біліміңді тексер</h2></div><span class="counter" id="quizProgress">0 / 10</span></div>
+      <div class="quiz-card">
+        <div class="quiz-meta"><span id="quizDirection">Ағылшын сөзінің қазақша аудармасын таңда</span><span id="quizPoints">0 ⭐</span></div>
+        <h2 id="quizWord">Ready?</h2>
+        <p class="pronunciation" id="quizPronunciation"></p>
+        <button class="sound-button small" id="speakQuiz">🔊 Тыңдау</button>
+        <div class="options" id="quizOptions"></div>
+        <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="btn primary full" id="nextQuestion" hidden>Келесі сұрақ →</button>
+        <button class="btn secondary full" id="startQuiz">Тестті бастау</button>
+      </div>
+    </section>
+
+    <section class="panel" id="listenPanel">
+      <div class="section-heading"><div><p class="eyebrow">LISTEN & GUESS</p><h2 id="listenTitle">Тыңда да, тап!</h2></div></div>
+      <div class="quiz-card listening-card">
+        <div class="listen-icon">🎧</div>
+        <p class="muted" id="listenInstruction">Сөзді тыңдап, ағылшынша дұрыс жазылуын таңда.</p>
+        <button class="btn primary" id="playListening">🔊 <span id="playWordLabel">Сөзді тыңдау</span></button>
+        <div class="options" id="listenOptions"></div>
+        <p class="feedback" id="listenFeedback" aria-live="polite"></p>
+        <button class="btn secondary full" id="nextListen">Келесі сөз</button>
+      </div>
+    </section>
+
+    <section class="panel" id="managePanel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR VOCABULARY</p><h2 id="manageTitle">Жаңа сөз қосу</h2></div></div>
+      <form id="wordForm" class="word-form">
+        <label><span>English word</span><input id="englishInput" required placeholder="например: improve" /></label>
+        <label><span>Pronunciation (IPA)</span><input id="pronunciationInput" placeholder="/ɪmˈpruːv/" /></label>
+        <div class="form-row">
+          <label><span>Қазақша</span><input id="kkInput" required placeholder="жақсарту" /></label>
+          <label><span>Русский</span><input id="ruInput" required placeholder="улучшать" /></label>
+        </div>
+        <label><span>Example (optional)</span><input id="exampleInput" placeholder="I want to improve my English." /></label>
+        <label><span>Category</span><input id="categoryInput" placeholder="Daily verbs" /></label>
+        <button class="btn primary full" type="submit" id="addWordButton">＋ Сөзді сақтау</button>
+      </form>
+      <div class="manage-tools">
+        <button class="btn secondary" id="exportJson">JSON жүктеу</button>
+        <label class="btn secondary file-button">JSON импорттау<input type="file" id="importJson" accept=".json,application/json" hidden /></label>
+      </div>
+      <div class="word-list-heading"><h3 id="savedWordsTitle">Сақталған сөздер</h3><span id="savedCount">0</span></div>
+      <div id="wordList" class="word-list"></div>
+    </section>
+    <footer><span>WordUp</span><span id="footerText">Сөздер осы құрылғыда сақталады.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

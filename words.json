@@ -1,0 +1,82 @@
+[
+  {
+    "id": "w1",
+    "english": "Become",
+    "pronunciation": "/bɪˈkʌm/",
+    "kk": "болу, айналу",
+    "ru": "становиться",
+    "example": "I want to become a good student.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w2",
+    "english": "Allow",
+    "pronunciation": "/əˈlaʊ/",
+    "kk": "рұқсат ету",
+    "ru": "разрешать",
+    "example": "My parents allow me to travel.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w3",
+    "english": "Avoid",
+    "pronunciation": "/əˈvɔɪd/",
+    "kk": "аулақ болу",
+    "ru": "избегать",
+    "example": "Avoid making the same mistake.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w4",
+    "english": "Agree",
+    "pronunciation": "/əˈɡriː/",
+    "kk": "келісу",
+    "ru": "соглашаться",
+    "example": "I agree with you.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w5",
+    "english": "Appear",
+    "pronunciation": "/əˈpɪr/",
+    "kk": "пайда болу, көріну",
+    "ru": "появляться",
+    "example": "A new message appeared.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w6",
+    "english": "Argue",
+    "pronunciation": "/ˈɑːrɡjuː/",
+    "kk": "дауласу",
+    "ru": "спорить",
+    "example": "They argue about small things.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w7",
+    "english": "Belong",
+    "pronunciation": "/bɪˈlɔːŋ/",
+    "kk": "тиесілі болу",
+    "ru": "принадлежать",
+    "example": "This book belongs to me.",
+    "category": "Verbs",
+    "known": false
+  },
+  {
+    "id": "w8",
+    "english": "Deal",
+    "pronunciation": "/diːl/",
+    "kk": "айналысу; мәміле",
+    "ru": "иметь дело; сделка",
+    "example": "I can deal with this problem.",
+    "category": "Verbs",
+    "known": false
+  }
+]
